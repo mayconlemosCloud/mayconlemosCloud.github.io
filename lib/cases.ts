@@ -6,10 +6,11 @@ import type { Lang } from './i18n';
 interface CaseTexto {
   titulo: string;
   resumo: string;
-  problema: string;
-  arquitetura: string[];
-  decisoes: { titulo: string; texto: string }[];
-  aprendizados: string[];
+  // Não aparecem na página (o card mostra título e resumo); opcionais nos cases novos.
+  problema?: string;
+  arquitetura?: string[];
+  decisoes?: { titulo: string; texto: string }[];
+  aprendizados?: string[];
   // TODO: preencher com números reais (latência, custo, volume)
   resultados?: { rotulo: string; valor: string }[];
 }
@@ -31,7 +32,7 @@ const base: CaseBase[] = [
     slug: 'traducao-tempo-real-ia',
     numero: '01',
     stack: ['.NET 10', 'WPF', 'NAudio / WASAPI', 'Gemini Live API', 'Arquitetura hexagonal', 'Testes do núcleo'],
-    repo: 'https://github.com/mayconlemosCloud/gemini-live-voice',
+    repo: 'https://github.com/mayconlemosCloud/lemos-ai-live-translator',
     texto: {
       pt: {
         titulo: 'Tradutor de reuniões voz a voz em tempo real com Gemini Live',
@@ -156,10 +157,56 @@ const base: CaseBase[] = [
     },
   },
   {
-    slug: 'microsservicos-kafka-ia',
+    slug: 'leilao-de-veiculos-ao-vivo',
     numero: '02',
+    stack: ['Django 6', 'SvelteKit', 'PostgreSQL', 'OCR', 'Claude'],
+    repo: 'https://github.com/mayconlemosCloud/lemos-ai-leiloes-veiculos',
+    texto: {
+      pt: {
+        titulo: 'Leilão de veículos ao vivo com OCR e IA',
+        resumo:
+          'O sistema lê a live do leilão, calcula na hora quanto você pagaria com as taxas e mostra se o lance ainda vale a pena diante da FIPE. A IA avalia o carro; a conta do dinheiro fica no servidor.',
+      },
+      en: {
+        titulo: 'Live vehicle auctions with OCR and AI',
+        resumo:
+          'The system reads the auction livestream, instantly works out what you would pay including fees, and shows whether the bid is still worth it against Brazil’s FIPE price table. AI assesses the car; the money math stays on the server.',
+      },
+      fr: {
+        titulo: 'Enchères de véhicules en direct avec OCR et IA',
+        resumo:
+          'Le système lit le direct de la vente, calcule aussitôt ce que vous paieriez, frais compris, et indique si l’enchère vaut encore le coup face à la cote brésilienne FIPE. L’IA évalue la voiture, et les calculs d’argent restent côté serveur.',
+      },
+    },
+  },
+  {
+    slug: 'avatar-3d-por-voz',
+    numero: '03',
+    stack: ['Three.js', 'Python', 'Whisper', 'Kokoro', 'MediaPipe', 'WebSocket'],
+    repo: 'https://github.com/mayconlemosCloud/lemos-ai-papai-noel',
+    texto: {
+      pt: {
+        titulo: 'Avatar 3D com IA que conversa por voz',
+        resumo:
+          'Um personagem 3D que ouve, responde com voz e movimento de boca e age na cena: mostra objetos, muda de cenário e reage a gestos pela câmera. Nos testes, a resposta começou em cerca de 2 segundos.',
+      },
+      en: {
+        titulo: '3D AI avatar that talks with you',
+        resumo:
+          'A 3D character that listens, answers with speech and lip movement, and acts in the scene: it shows objects, changes setting and reacts to gestures on camera. In tests, replies started in about 2 seconds.',
+      },
+      fr: {
+        titulo: 'Avatar 3D avec IA qui converse à la voix',
+        resumo:
+          'Un personnage 3D qui écoute, répond avec la voix et le mouvement des lèvres, et agit dans la scène : il montre des objets, change de décor et réagit aux gestes devant la caméra. Lors des tests, la réponse a commencé en 2 secondes environ.',
+      },
+    },
+  },
+  {
+    slug: 'microsservicos-kafka-ia',
+    numero: '04',
     stack: ['NestJS', 'Apache Kafka', 'Gemini', 'Socket.io', 'SQLite', 'Docker Compose'],
-    repo: 'https://github.com/mayconlemosCloud/NestJS-kafka-MicroService-AI-Deep-Finance',
+    repo: 'https://github.com/mayconlemosCloud/lemos-ai-fraud-detection',
     texto: {
       pt: {
         titulo: 'Análise de fraude orientada a eventos com Kafka e IA',
@@ -269,10 +316,33 @@ const base: CaseBase[] = [
     },
   },
   {
+    slug: 'review-de-codigo-com-ia',
+    numero: '05',
+    stack: ['Claude Code', 'Python', 'GitHub Actions', 'GitLab CI'],
+    repo: 'https://github.com/mayconlemosCloud/lemos-ai-review-pipe',
+    texto: {
+      pt: {
+        titulo: 'Review de código com IA em todo pull request',
+        resumo:
+          'Uma pipe central que qualquer repositório do GitHub ou GitLab pode chamar. A IA lê só as mudanças, segue as regras de cada projeto e deixa um único comentário, atualizado a cada push.',
+      },
+      en: {
+        titulo: 'AI code review on every pull request',
+        resumo:
+          'One central pipeline that any GitHub or GitLab repository can call. The AI reads only the changes, follows each project’s rules and leaves a single comment, updated on every push.',
+      },
+      fr: {
+        titulo: 'Revue de code par IA sur chaque pull request',
+        resumo:
+          'Un pipeline central que tout dépôt GitHub ou GitLab peut appeler. L’IA ne lit que les changements, suit les règles de chaque projet et laisse un seul commentaire, mis à jour à chaque push.',
+      },
+    },
+  },
+  {
     slug: 'sistema-de-entregas',
-    numero: '03',
+    numero: '06',
     stack: ['ASP.NET Core 9', 'Angular 19', 'SignalR', 'MongoDB', 'JWT', 'Docker + Nginx'],
-    repo: 'https://github.com/mayconlemosCloud/angular-dotnet-delivery-system',
+    repo: 'https://github.com/mayconlemosCloud/lemos-ms-delivery-platform',
     texto: {
       pt: {
         titulo: 'Pedidos e entregas com notificações em tempo real',
